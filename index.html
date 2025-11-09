@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Watch Club • Chatbot Demo</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(white, #e6e6e6);
+    }
+
+    .brand {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      font-weight: 600;
+      color: #333;
+      letter-spacing: 1px;
+    }
+
+    .center-text {
+      font-size: 28px;
+      color: #333;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="brand">The Watch Club</div>
+
+  <div class="center-text">
+    вашата веб страница ќе биде тука
+  </div>
+
+  <!-- ✅ Chatbase Widget Script (The Watch Club Chatbot) -->
+  <script>
+  (function(){
+    if(!window.chatbase || window.chatbase("getState") !== "initialized"){
+      window.chatbase = (...arguments) => {
+        if(!window.chatbase.q){ window.chatbase.q = [] }
+        window.chatbase.q.push(arguments)
+      };
+      window.chatbase = new Proxy(window.chatbase, {
+        get(target, prop){
+          if(prop === "q"){ return target.q }
+          return (...args) => target(prop, ...args)
+        }
+      });
+    }
+    const onLoad = function(){
+      const script = document.createElement("script");
+      script.src = "https://www.chatbase.co/embed.min.js";
+      script.id = "o3qbfOhrtWlFSjMwnAXTI";  /* ✅ The Watch Club bot ID */
+      script.domain = "www.chatbase.co";
+      document.body.appendChild(script);
+    };
+    if(document.readyState === "complete"){ onLoad() }
+    else { window.addEventListener("load", onLoad) }
+  })();
+  </script>
+  <!-- ✅ END Chatbase Script -->
+
+</body>
+</html>
